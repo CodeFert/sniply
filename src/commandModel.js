@@ -17,9 +17,9 @@ export const COMMAND_SPECS = {
  'Dropdown menu': { kind:'formmenu', defaults:{name:'choice',options:['Choice A','Choice B','Choice C'],default:'Choice A'}, fields:[name,field('options','Choices','options'),field('multiple','Allow multiple selections','checkbox'),width,required] },
  'Toggle field': { kind:'formtoggle', defaults:{name:'include',default:false,body:'Optional text'}, fields:[name,field('default','Enabled by default','checkbox'),field('body','Text to include when enabled','textarea',{required:true})] },
  'Date/Time field': { kind:'formdate', defaults:{name:'date',format:'YYYY-MM-DD'}, fields:[name,field('default','Default date','date'),field('format','Output format','select',{options:formats.slice(0,3)}),required] },
- 'Click element': { kind:'click', fields:[field('selector','Element selector','text',{required:true,placeholder:'#submit',help:'The page element to click, such as #submit. Used by the browser extension.'})] },
+ 'Click element': { kind:'click', fields:[field('selector','Element selector','text',{required:true,placeholder:'#submit',help:'Legacy command. Automatic page clicks are disabled in the extension for safety.'})] },
  'Key press': { kind:'key', defaults:{key:'tab'}, fields:[field('key','Key','select',{options:['tab','enter','escape','backspace','arrowup','arrowdown','arrowleft','arrowright']})], help:'Describes a keyboard action. The dashboard previews text only; key automation is not yet connected.' },
- 'Wait': { kind:'wait', defaults:{delay:1}, fields:[field('delay','Seconds to wait','number',{min:0,max:60,step:0.1})], help:'Pauses extension actions for the selected duration. Live preview does not execute actions.' },
+ 'Wait': { kind:'wait', defaults:{delay:1}, fields:[field('delay','Seconds to wait','number',{min:0,max:60,step:0.1})], help:'Legacy command. Automatic page actions are disabled in the extension for safety.' },
  'Formula': { kind:'=', defaults:{left:'price',operator:'*',right:'quantity',format:''}, fields:[field('left','First number or field','text',{required:true}),field('operator','Calculation','select',{options:[['+','Add'],['-','Subtract'],['*','Multiply'],['/','Divide']]}),field('right','Second number or field','text',{required:true}),field('format','Result style','select',{options:[['','Number'],['$,.2f','Currency'],[',.2f','Two decimal places'],['%','Percent']]})] },
  'If/Else': { kind:'if', defaults:{left:'quantity',operator:'>',right:'5',body:'Yes',otherwise:'No'}, fields:[field('left','Field to check','text',{required:true}),field('operator','Condition','select',{options:[['==','Equals'],['!=','Does not equal'],['>','Greater than'],['>=','At least'],['<','Less than'],['<=','At most']]}),field('right','Compare with','text',{required:true}),field('body','Text when true','textarea'),field('otherwise','Text when false','textarea')] },
  'Repeat': { kind:'repeat', defaults:{count:3,body:'Item\n'}, fields:[field('count','Number of repetitions','number',{min:1,max:100}),field('body','Text to repeat','textarea',{required:true})] },
@@ -107,3 +107,4 @@ export function commandLabel(syntax) {
  const detail=v.name || v.field || v.value || v.property || v.snippet || v.message || v.format || (v.body? v.body.slice(0,24):'');
  return `${label}${detail?' · '+detail:''}${v.default && typeof v.default==='string'?' · '+v.default:''}${v.cols?' · width '+v.cols:''}`;
 }
+

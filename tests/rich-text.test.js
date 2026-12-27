@@ -205,3 +205,8 @@ test('plain clipboard fallback pastes a command as an editable chip',()=>{
  const event=new window.Event('paste',{bubbles:true,cancelable:true});Object.defineProperty(event,'clipboardData',{value:{getData:type=>type==='text/plain'?syntax:''}});editor.view.dom.dispatchEvent(event);
  assert.equal(editor.getJSON().content[0].content[0].type,'snippetCommand');assert.equal(editor.getText(),syntax);editor.destroy();
 });
+
+test('rich snippets cannot contain tracking pixels, remote resources or CSS beacons',()=>{
+ const html=richPreview({richContent:'<p style="background-image:url(https://beacon.test/x);color:#112233">Safe<img src="https://beacon.test/p"><iframe src="https://beacon.test/f"></iframe><a ping="https://beacon.test/p" href="https://example.com">link</a></p>'},context);
+ assert.doesNotMatch(html,/beacon\.test|<img|<iframe|background-image|ping=/);assert.match(html,/color: #112233/);
+});
