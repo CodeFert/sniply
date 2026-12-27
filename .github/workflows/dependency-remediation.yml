@@ -1,0 +1,39 @@
+name: Prepare patched dependency candidate
+on:
+  push:
+    branches: [public-release/starter-library]
+    paths: ['.github/workflows/dependency-remediation.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Resolve patched versions
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-dev vite@8.4.6 jsdom@31.3.0 @vitejs/plugin-react@latest esbuild@latest
+          npm audit fix --package-lock-only --ignore-scripts
+          npm audit --audit-level=moderate
+      - name: Validate patch
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+          npm run build:extension
+      - name: Package candidate
+        run: |
+          mkdir -p /tmp/sniply-patched
+          cp package.json package-lock.json /tmp/sniply-patched/
+          (cd extension && zip -q -r /tmp/sniply-patched/sniply-extension.zip manifest.json background.js content.js dashboard)
+          zip -q -r /tmp/sniply-patched/sniply.zip README.md package.json package-lock.json vite.config.js index.html src public scripts tests extension dist -x '*/node_modules/*' '*/.DS_Store'
+          cp extension/background.js /tmp/sniply-patched/
+          unzip -tq /tmp/sniply-patched/sniply-extension.zip
+          unzip -tq /tmp/sniply-patched/sniply.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patched-candidate
+          path: /tmp/sniply-patched/
+          retention-days: 3
