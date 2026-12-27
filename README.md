@@ -10,6 +10,14 @@ Local snippet editor and Chrome extension with rich text, reusable fields, visua
 - Build the extension, including its dashboard: `npm run build:extension`
 - Run the automated checks: `npm test`
 
+## Starter library
+
+First-time users can choose one or more of eight free starter packs, or skip and start with an empty library. The 40 editable templates cover everyday work, customer support, sales, healthcare administration, education, software and IT, people and recruiting, and content creation. The Starter library button is always available to revisit the catalog.
+
+Starter snippets use the Tab trigger: type the shortcut and press Tab in a supported field. Each pack gets its own local folder. Adding a pack never overwrites a user's existing templates or restores archived items; colliding shortcuts are assigned a unique alternate. Existing installations retain their own content and preferences.
+
+The starter catalog is bundled locally with the web dashboard and extension. It makes no requests to a third-party snippet service and requires no account. Healthcare examples are administrative, not medical advice. Public sharing or community submissions are not implemented.
+
 ## Explore the new workspace
 
 Click **Try an example** in the header. The sample quote uses a name twice, multiplies quantity by a shared price, and shows a formatted section when quantity is at least five.
@@ -56,3 +64,4 @@ CSV content is imported as literal text. Foreign commands are flagged for manual
 ## Validation and limits
 
 Automated checks cover the editor’s DOM behavior, persistence, conditional output, shared calculations, library health, history, deterministic tests, and extension insertion/suggestions in a simulated DOM. The unpacked extension still needs a real Chrome smoke test on the websites you intend to use. Data stays in browser/extension local storage; export backups to retain a separate copy. The test suite is functional verification, not a compliance certification.
+
