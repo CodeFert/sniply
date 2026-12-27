@@ -1,4 +1,4 @@
-import DOMPurify from "dompurify";
+import {sanitizeRich} from "./sanitizeRich.js";
 import { ruleExpression } from "./workflows.js";
 import { expand } from "./engine.js";
 export const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -9,7 +9,7 @@ export function richPreview(snippet, context, trace = false) {
   const tags = [];
   const token = html => { tags.push(html); return `\uE000${tags.length - 1}\uE001`; };
   function encode(html) {
-    const body = new DOMParser().parseFromString(DOMPurify.sanitize(html), "text/html").body;
+    const body = new DOMParser().parseFromString(sanitizeRich(html), "text/html").body;
     function walk(node) {
       if (node.nodeType === 3) return node.textContent.replace(/[\uE000\uE001]/g, "");
       if (node.nodeType !== 1) return "";
@@ -35,5 +35,6 @@ export function richPreview(snippet, context, trace = false) {
     return found ? { ...found, content: found.richContent ? encode(found.richContent) : found.content } : null;
   };
   const result = expand(encode(snippet.richContent), { ...context, lookup });
-  return DOMPurify.sanitize(escapeHTML(result.text).replace(/\uE000(\d+)\uE001/g, (_, index) => tags[Number(index)] || ""));
+  return sanitizeRich(escapeHTML(result.text).replace(/\uE000(\d+)\uE001/g, (_, index) => tags[Number(index)] || ""));
 }
+

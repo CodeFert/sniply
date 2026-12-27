@@ -32,3 +32,39 @@ test('workspace supports live answers, fields, values, history and test panels',
  await React.act(async()=>fileInput.dispatchEvent(new dom.window.Event('change',{bubbles:true})));await click('Import reviewed snippets');assert.equal(JSON.parse(localStorage.getItem('tb-pro')).snippets.length,3);
  await React.act(async()=>root.unmount());
 });
+
+
+test('new users choose starter packs, skip, and reopen the library without duplicates',async()=>{
+ localStorage.removeItem('tb-pro');
+ const nextRoot=createRoot(document.getElementById('root'));
+ await React.act(async()=>nextRoot.render(React.createElement(App)));
+ let dialog=document.querySelector('.starter-dialog');
+ assert.ok(dialog?.open);
+ assert.match(dialog.textContent,/What will you use Sniply for/);
+ await click('Skip for now');
+ assert.equal(document.querySelector('.starter-dialog'),null);
+ let saved=JSON.parse(localStorage.getItem('tb-pro'));
+ assert.equal(saved.starterOnboarding,'complete');
+ assert.equal(saved.snippets.length,0);
+ await click('Starter library');
+ dialog=document.querySelector('.starter-dialog');
+ const checkbox=dialog.querySelector('input[aria-label="Sales & business"]');
+ assert.ok(checkbox);
+ await React.act(async()=>checkbox.click());
+ await click('Add 5 snippets to my library');
+ saved=JSON.parse(localStorage.getItem('tb-pro'));
+ assert.equal(saved.snippets.length,5);
+ assert.ok(saved.snippets.every(s=>s.starterKey.startsWith('sales:')));
+ assert.match(document.querySelector('[aria-label="Finished message"]').textContent,/Jordan/);
+ await click('Starter library');
+ assert.ok(document.querySelector('input[aria-label="Sales & business"]').disabled);
+ const tech=document.querySelector('input[aria-label="Software & IT"]');
+ await React.act(async()=>tech.click());
+ await click('Add 5 snippets to my library');
+ assert.equal(JSON.parse(localStorage.getItem('tb-pro')).snippets.length,10);
+ await React.act(async()=>nextRoot.unmount());
+ const reloadedRoot=createRoot(document.getElementById('root'));
+ await React.act(async()=>reloadedRoot.render(React.createElement(App)));
+ assert.equal(document.querySelector('.starter-dialog'),null);
+ await React.act(async()=>reloadedRoot.unmount());
+});

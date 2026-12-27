@@ -1,32 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Sniply",
-  "version": "3.0.0",
-  "description": "Reusable fields, visual rules, shared values and contextual snippet expansion.",
-  "permissions": [
-    "storage",
-    "clipboardRead"
-  ],
-  "host_permissions": [
-    "<all_urls>"
-  ],
-  "action": {
-    "default_title": "Open Sniply"
-  },
-  "background": {
-    "service_worker": "background.js"
-  },
-  "content_scripts": [
-    {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "content.js"
-      ],
-      "run_at": "document_idle",
-      "all_frames": true
-    }
-  ],
+  "version": "3.1.0",
+  "description": "Private, reusable text snippets with editable fields and smart templates.",
+  "permissions": ["storage", "scripting"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "action": {"default_title": "Open Sniply"},
+  "background": {"service_worker": "background.js"},
   "options_page": "dashboard/index.html"
 }

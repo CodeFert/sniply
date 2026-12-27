@@ -10,6 +10,14 @@ Local snippet editor and Chrome extension with rich text, reusable fields, visua
 - Build the extension, including its dashboard: `npm run build:extension`
 - Run the automated checks: `npm test`
 
+## Starter library
+
+First-time users can choose one or more of eight free starter packs, or skip and start with an empty library. The 40 editable templates cover everyday work, customer support, sales, healthcare administration, education, software and IT, people and recruiting, and content creation. The Starter library button is always available to revisit the catalog.
+
+Starter snippets use the Tab trigger: type the shortcut and press Tab in a supported field. Each pack gets its own local folder. Adding a pack never overwrites a user's existing templates or restores archived items; colliding shortcuts are assigned a unique alternate. Existing installations retain their own content and preferences.
+
+The starter catalog is bundled locally with the web dashboard and extension. It makes no requests to a third-party snippet service and requires no account. Healthcare examples are administrative, not medical advice. Public sharing or community submissions are not implemented.
+
 ## Explore the new workspace
 
 Click **Try an example** in the header. The sample quote uses a name twice, multiplies quantity by a shared price, and shows a formatted section when quantity is at least five.
@@ -32,9 +40,10 @@ Click **Try an example** in the header. The sample quote uses a name twice, mult
 2. In Chrome, open `chrome://extensions`, enable Developer mode, and use **Load unpacked** to select the extension folder containing `manifest.json`.
 3. Click the Sniply extension icon to open its dashboard.
 4. In the standalone dashboard, export the library from Settings; import it in the extension dashboard. They use separate storage and do not automatically sync.
-5. On a permitted website, type a shortcut in a text field or rich editor. Or press **Alt + /** while editing to see website-filtered suggestions, then select a folder or search.
+5. Open Settings → Website access & privacy. Enter an individual website and approve Chrome’s permission prompt. Reload the site.
+6. On a permitted website, type a shortcut in a text field or rich editor. Or press **Alt + /** while editing to see website-filtered suggestions, then select a folder or search.
 
-The extension uses the same field, shared-value and conditional engine as the standalone app. It inserts plain text into ordinary text fields and formatted output into editable HTML. It asks for required field values, honors website rules, and supports clipboard reads when permitted. Click and wait actions execute only during extension insertion; the dashboard preview does not execute them. Synthetic key automation is not implemented. Chrome-protected pages do not allow content scripts.
+The extension uses the same field, shared-value and conditional engine as the standalone app. It inserts plain text into ordinary text fields and formatted output into editable HTML. It asks for required field values, honors website rules, and supports manually pasted clipboard text. Legacy click and wait actions are blocked before insertion and no automatic page clicks or submissions occur. Synthetic key automation is not implemented. Chrome-protected pages do not allow content scripts.
 
 ## Prepare, preview and insert
 
@@ -42,7 +51,7 @@ The extension uses the same field, shared-value and conditional engine as the st
 - Settings offers immediate, Space, Tab or Enter expansion. A delimiter confirms insertion and is consumed. Existing libraries retain immediate expansion. Website exclusions override allowed domains. Paths are literal prefixes, not wildcard patterns.
 - Shared-value defaults are linked in Settings. They are starting values; answers remain editable, including clearing an optional default.
 - Variations use an arrow-key chooser when their shortcut is typed. Alt + / can select a specific variation directly.
-- In Alt + /, **Save selection / clipboard** captures literal text as a new snippet after you provide a name and shortcut. Clipboard reads happen only when requested. If browser clipboard access fails during expansion, you can paste the intended text manually.
+- In Alt + /, **Save selection / clipboard** captures literal text as a new snippet after you provide a name and shortcut. Paste clipboard text yourself; Sniply never reads the clipboard automatically.
 - The Website command includes **Selected text**. Select text in the destination before opening Alt + /; the selection is captured before the popover takes focus.
 - **Remember a page value** in Alt + / lets you click an element and give it a name. The element location and exact domain are saved; its captured value is not stored. Choose the named value in the Website command. Every insertion previews its current value; missing, empty or ambiguous mappings block insertion. Page redesigns may require remapping. This does not fill multiple webpage fields.
 - The extension dashboard receives library changes made by quick capture or page mapping. The standalone app still uses a separate library; transfer it with export/import.
@@ -55,4 +64,5 @@ CSV content is imported as literal text. Foreign commands are flagged for manual
 
 ## Validation and limits
 
-Automated checks cover the editor’s DOM behavior, persistence, conditional output, shared calculations, library health, history, deterministic tests, and extension insertion/suggestions in a simulated DOM. The unpacked extension still needs a real Chrome smoke test on the websites you intend to use. Data stays in browser/extension local storage; export backups to retain a separate copy. The test suite is functional verification, not a compliance certification.
+Automated checks cover the editor’s DOM behavior, persistence, conditional output, shared calculations, library health, history, deterministic tests, and extension insertion/suggestions in a simulated DOM. The unpacked extension still needs a real Chrome smoke test on the websites you intend to use. Data stays in browser/extension local storage and is not encrypted by Sniply; export backups to retain a separate copy and keep those backups private. Do not store passwords, patient identifiers or regulated information. Only explicitly enabled top-level HTTP(S) websites can run the extension. Recognized sensitive fields, synthetic page events, automatic clipboard access and page-click automation are blocked. Read the privacy policy at `public/privacy.html`. The test suite is functional verification, not a compliance certification.
+
